@@ -23,7 +23,9 @@ SCREENS = {
     'recency': ('se-24-settings-recency', 0), 'export': ('se-29-export', 192),
     'validity': ('se-32-validity', 0), 'welcome': ('se-33-welcome-1', 252), 'backup': ('se-36-welcome-4', 252),
 }
-# The website's phone (frame.webp, 978 x 2000) has a modern screen, 874 x 1900. The screenshots come
+# The website's phone (frame.webp, 978 x 2000) has a modern screen, 874 x 1900. An iPhone 17 Pro run
+# (1206 x 2622, the same shape; the site's usual source since HOVR #25) goes in as it is, at 828 x 1800.
+# Screenshots
 # from the 4.7-inch iPhone SE (750 x 1334), so each is laid out again for the taller screen at 750 x 1630:
 # a modern status bar beside the Dynamic Island, the screen's content (fading out at its foot when it
 # runs on), then its tab bar or buttons above the home indicator. A Pro Max run (1320 x 2868, the same

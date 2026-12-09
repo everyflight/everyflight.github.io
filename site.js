@@ -367,7 +367,7 @@
     var phones = steps.map(function (s) {
       var p = document.createElement("div");
       p.className = "phone";
-      p.innerHTML = '<div class="screen"><img src="/shots/' + s.dataset.shot + '.webp" width="750" height="1630" alt="" loading="lazy" decoding="async"></div><img class="frame" src="/frame.webp" width="978" height="2000" alt="">';
+      p.innerHTML = '<div class="screen"><img src="/shots/' + s.dataset.shot + '.webp" width="828" height="1800" alt="" loading="lazy" decoding="async"></div><img class="frame" src="/frame.webp" width="978" height="2000" alt="">';
       stack.insertBefore(p, ticks);
       var t = document.createElement("i"); ticks.appendChild(t);
       return [p, t];
