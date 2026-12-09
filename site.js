@@ -357,7 +357,7 @@
     var phones = steps.map(function (s) {
       var p = document.createElement("div");
       p.className = "phone";
-      p.innerHTML = '<div class="screen"><img src="/shots/' + s.dataset.shot + '.webp" width="750" height="1334" alt="" loading="lazy" decoding="async"></div>';
+      p.innerHTML = '<div class="screen"><img src="/shots/' + s.dataset.shot + '.webp" width="750" height="1630" alt="" loading="lazy" decoding="async"></div><img class="frame" src="/frame.webp" width="978" height="2000" alt="">';
       stack.insertBefore(p, ticks);
       var t = document.createElement("i"); ticks.appendChild(t);
       return [p, t];
@@ -381,7 +381,7 @@
     var digits = ["", ""], cur = 0, keys = $("#keys");
     function show(i) {
       var d = digits[i], s = (d + "----").slice(0, 4), html = "";
-      for (var k = 0; k < 4; k++) { if (k === 2) html += ":"; html += s[k] === "-" ? '<span class="dim">–</span>' : s[k]; }
+      for (var k = 0; k < 4; k++) { if (k === 2) html += d.length > 2 ? ":" : '<span class="dim">:</span>'; html += s[k] === "-" ? '<span class="dim">0</span>' : s[k]; }
       $("#t" + i).innerHTML = html;
     }
     function valid(d) { return d.length === 4 && +d.slice(0, 2) < 24 && +d.slice(2) < 60; }

@@ -49,9 +49,9 @@
     <div class="fan" id="fan">
       <div class="glow" aria-hidden="true"></div>
       <div class="tilt">
-        <div class="phone l"><div class="screen"><img src="/shots/logbook.webp" width="750" height="1334" alt="The Logbook tab: flights by month with route, registration and block time" decoding="async"></div></div>
-        <div class="phone r"><div class="screen"><img src="/shots/stats.webp" width="750" height="1334" alt="Stats: the next milestone, the year's calendar and hours per year" decoding="async"></div></div>
-        <div class="phone c"><div class="screen"><img src="/shots/overview.webp" width="750" height="1334" alt="Overview: total time, flights, this year, night, flight time limits and validity" fetchpriority="high" decoding="async"></div></div>
+        <div class="phone l"><div class="screen"><img src="/shots/logbook.webp" width="750" height="1630" alt="The Logbook tab: flights by month with route, registration and block time" decoding="async"></div><img class="frame" src="/frame.webp" width="978" height="2000" alt=""></div>
+        <div class="phone r"><div class="screen"><img src="/shots/stats.webp" width="750" height="1630" alt="Stats: the next milestone, the year's calendar and hours per year" decoding="async"></div><img class="frame" src="/frame.webp" width="978" height="2000" alt=""></div>
+        <div class="phone c"><div class="screen"><img src="/shots/overview.webp" width="750" height="1630" alt="Overview: total time, flights, this year, night, flight time limits and validity" fetchpriority="high" decoding="async"></div><img class="frame" src="/frame.webp" width="978" height="2000" alt=""></div>
       </div>
     </div>
   </div>
@@ -79,7 +79,7 @@
         <div class="chips" id="quick"></div>
         <p class="tip">Every word must match. Tap a year on the phone to change the timeframe.</p>
       </div>
-      <div class="device rise" id="demo">
+      <div class="phone live rise" id="demo"><div class="screen"><div class="sbar" aria-hidden="true"><span>9:41</span><span class="ic"><svg viewBox="0 0 18 12" width="18" height="12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" width="16" height="12"><path d="M8 11.5l2.2-2.6a3.2 3.2 0 0 0-4.4 0zM3.4 6.6a6.8 6.8 0 0 1 9.2 0l1.4-1.6a8.9 8.9 0 0 0-12 0zM.3 3.2a11.4 11.4 0 0 1 15.4 0L17 1.6A13.5 13.5 0 0 0-1 1.6z"/></svg><svg viewBox="0 0 27 13" width="25" height="12"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.5" y="2.5" width="19" height="8" rx="2"/><rect x="24.5" y="4.5" width="2" height="4" rx="1" opacity=".45"/></svg></span></div><div class="scroll">
         <div class="title"><b>Stats</b><span class="gear" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span></div>
         <label class="search" id="searchBox">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -105,7 +105,7 @@
           <div class="row"><span class="eyebrow">Per year</span><span class="seg" role="group" aria-label="Show"><button type="button" data-unit="sectors" aria-pressed="false">Sectors</button><button type="button" data-unit="hours" aria-pressed="true">Hours</button></span></div>
           <div class="bars" id="bars"></div>
         </div>
-      </div>
+      <div class="homebar"></div></div></div><img class="frame" src="/frame.webp" width="978" height="2000" alt=""></div>
     </div>
   </div>
 </section>
@@ -120,57 +120,57 @@
     <div class="tour">
       <div class="steps" id="steps">
         <article class="step" data-shot="overview">
-          <div class="art"><div class="phone"><div class="screen"><img src="/shots/overview.webp" width="750" height="1334" alt="Overview" loading="lazy" decoding="async"></div></div></div>
+          <div class="art"><div class="phone"><div class="screen"><img src="/shots/overview.webp" width="750" height="1630" alt="Overview" loading="lazy" decoding="async"></div><img class="frame" src="/frame.webp" width="978" height="2000" alt=""></div></div>
           <span class="tag">Overview</span>
           <h3>Your flying at a glance.</h3>
           <p>Total time, this year, night, and your flight time limits for 28 days, the calendar year and 12 months, each with how much is left. Medical, SEP, LPC and the rest count down beside them.</p>
           <ul><li>28 days · 100 h</li><li>Calendar year · 900 h</li><li>12 months · 1000 h</li><li>Your own tiles</li></ul>
         </article>
         <article class="step" data-shot="editflight">
-          <div class="art"><div class="phone"><div class="screen"><img src="/shots/editflight.webp" width="750" height="1334" alt="Editing a flight" loading="lazy" decoding="async"></div></div></div>
+          <div class="art"><div class="phone"><div class="screen"><img src="/shots/editflight.webp" width="750" height="1630" alt="Editing a flight" loading="lazy" decoding="async"></div><img class="frame" src="/frame.webp" width="978" height="2000" alt=""></div></div>
           <span class="tag">New flight</span>
           <h3>Logged in seconds.</h3>
           <p>Type off and on block on a number pad, or scan the ACARS page with the camera. The date, block time and night time fill in by themselves; the details are one tap each.</p>
           <ul><li>Scan ACARS</li><li>PF or PM</li><li>Part IFR</li><li>PICUS</li><li>Simulator sessions</li></ul>
         </article>
         <article class="step" data-shot="search">
-          <div class="art"><div class="phone"><div class="screen"><img src="/shots/search.webp" width="750" height="1334" alt="Searching the logbook for Madrid" loading="lazy" decoding="async"></div></div></div>
+          <div class="art"><div class="phone"><div class="screen"><img src="/shots/search.webp" width="750" height="1630" alt="Searching the logbook for Madrid" loading="lazy" decoding="async"></div><img class="frame" src="/frame.webp" width="978" height="2000" alt=""></div></div>
           <span class="tag">Logbook</span>
           <h3>Find any flight.</h3>
           <p>Every flight by month, with route, registration and block time. Search by city, airport code, registration or “last 90 days”: “Wroclaw” finds Wrocław too.</p>
         </article>
         <article class="step" data-shot="map">
-          <div class="art"><div class="phone"><div class="screen"><img src="/shots/map.webp" width="750" height="1334" alt="The map of routes flown" loading="lazy" decoding="async"></div></div></div>
+          <div class="art"><div class="phone"><div class="screen"><img src="/shots/map.webp" width="750" height="1630" alt="The map of routes flown" loading="lazy" decoding="async"></div><img class="frame" src="/frame.webp" width="978" height="2000" alt=""></div></div>
           <span class="tag">Map</span>
           <h3>Every route you've flown.</h3>
           <p>Airports, routes and the distance you've covered, drawn on one map, with your longest flight.</p>
         </article>
         <article class="step" data-shot="stats">
-          <div class="art"><div class="phone"><div class="screen"><img src="/shots/stats.webp" width="750" height="1334" alt="Stats" loading="lazy" decoding="async"></div></div></div>
+          <div class="art"><div class="phone"><div class="screen"><img src="/shots/stats.webp" width="750" height="1630" alt="Stats" loading="lazy" decoding="async"></div><img class="frame" src="/frame.webp" width="978" height="2000" alt=""></div></div>
           <span class="tag">Stats</span>
           <h3>Milestones worth waiting for.</h3>
           <p>The next milestone and when you'll reach it at your pace, every day you've flown, hours per year and per month, the Earth–Moon distance and your flying around the clock.</p>
         </article>
         <article class="step" data-shot="newflight">
-          <div class="art"><div class="phone"><div class="screen"><img src="/shots/newflight.webp" width="750" height="1334" alt="A new flight with block and night time" loading="lazy" decoding="async"></div></div></div>
+          <div class="art"><div class="phone"><div class="screen"><img src="/shots/newflight.webp" width="750" height="1630" alt="A new flight with block and night time" loading="lazy" decoding="async"></div><img class="frame" src="/frame.webp" width="978" height="2000" alt=""></div></div>
           <span class="tag">Night time</span>
           <h3>Night, worked out the EASA way.</h3>
           <p>The sun more than 6° below the horizon, followed along the great-circle route, from 19 000 airports built into the app. It even fills night time in for flights imported without it.</p>
         </article>
         <article class="step" data-shot="recency">
-          <div class="art"><div class="phone"><div class="screen"><img src="/shots/recency.webp" width="750" height="1334" alt="Recency settings" loading="lazy" decoding="async"></div></div></div>
+          <div class="art"><div class="phone"><div class="screen"><img src="/shots/recency.webp" width="750" height="1630" alt="Recency settings" loading="lazy" decoding="async"></div><img class="frame" src="/frame.webp" width="978" height="2000" alt=""></div></div>
           <span class="tag">Recency</span>
           <h3>Three landings in 90 days, per type.</h3>
           <p>FCL.060 on Overview: green while current, amber two weeks before it lapses. Types that share a rating count together, and full flight simulator sessions count too.</p>
         </article>
         <article class="step" data-shot="export">
-          <div class="art"><div class="phone"><div class="screen"><img src="/shots/export.webp" width="750" height="1334" alt="Export" loading="lazy" decoding="async"></div></div></div>
+          <div class="art"><div class="phone"><div class="screen"><img src="/shots/export.webp" width="750" height="1630" alt="Export" loading="lazy" decoding="async"></div><img class="frame" src="/frame.webp" width="978" height="2000" alt=""></div></div>
           <span class="tag">Export</span>
           <h3>A logbook you can sign.</h3>
           <p>Part-FCL.050 pages in a PDF with page totals and your drawn signature, or a CSV of every flight that opens in Excel and imports straight back.</p>
         </article>
         <article class="step" data-shot="backup">
-          <div class="art"><div class="phone"><div class="screen"><img src="/shots/backup.webp" width="750" height="1334" alt="Keep a backup" loading="lazy" decoding="async"></div></div></div>
+          <div class="art"><div class="phone"><div class="screen"><img src="/shots/backup.webp" width="750" height="1630" alt="Keep a backup" loading="lazy" decoding="async"></div><img class="frame" src="/frame.webp" width="978" height="2000" alt=""></div></div>
           <span class="tag">Safe</span>
           <h3>Yours, twice over.</h3>
           <p>Your logbook lives on your iPhone and in your own iCloud, so it comes back on a new phone. Once a week a CSV copy goes to a folder you choose, and the eight newest are kept.</p>
@@ -195,17 +195,19 @@
         <p class="lead">Off block, on block: tap the times as you'd read them off the ACARS page. Block time follows at once. In the app, night time, the date and your PIC name come along too.</p>
         <p class="mute" style="font-size:15px">Try it: type 0715, then 0912. Or use your keyboard.</p>
       </div>
-      <div class="editor rise" id="editor">
+      <div class="phone live rise" id="editor"><div class="screen"><div class="sbar" aria-hidden="true"><span>9:41</span><span class="ic"><svg viewBox="0 0 18 12" width="18" height="12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" width="16" height="12"><path d="M8 11.5l2.2-2.6a3.2 3.2 0 0 0-4.4 0zM3.4 6.6a6.8 6.8 0 0 1 9.2 0l1.4-1.6a8.9 8.9 0 0 0-12 0zM.3 3.2a11.4 11.4 0 0 1 15.4 0L17 1.6A13.5 13.5 0 0 0-1 1.6z"/></svg><svg viewBox="0 0 27 13" width="25" height="12"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.5" y="2.5" width="19" height="8" rx="2"/><rect x="24.5" y="4.5" width="2" height="4" rx="1" opacity=".45"/></svg></span></div><div class="edit">
+        <div class="ehead"><span class="mute">Cancel</span><span class="seg"><button type="button" aria-pressed="true">Flight</button><button type="button" aria-pressed="false">Simulator</button></span><span style="width:46px"></span></div>
         <div class="codes"><div><b>LPPT</b><small>Lisbon</small></div><span class="plane" aria-hidden="true">✈</span><div style="text-align:right"><b>LEBL</b><small>Barcelona</small></div></div>
         <div class="times">
           <button type="button" class="tbox on" data-t="0"><span class="eyebrow">Off block</span><b class="num" id="t0"></b></button>
           <button type="button" class="tbox" data-t="1"><span class="eyebrow">On block</span><b class="num" id="t1"></b></button>
         </div>
         <div class="sum"><span>Block <b class="num" id="blk">–:––</b></span><span>Distance <b class="num">538 nm</b></span><span style="margin-left:auto">UTC</span></div>
+        <div class="dchips"><span>Today</span><span>A320 · CS-TXA</span><span>Co-pilot</span><span>PF · 1 landing</span></div>
         <div class="keys" id="keys"></div>
         <button type="button" class="save" id="save">Save flight</button>
         <div class="saved" id="saved" aria-live="polite"></div>
-      </div>
+      </div><div class="homebar"></div></div><img class="frame" src="/frame.webp" width="978" height="2000" alt=""></div>
     </div>
   </div>
 </section>
