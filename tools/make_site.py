@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Builds the website's pictures and map from the Logbook app repo.
 
-    python3 tools/make_site.py <Logbook-app-store checkout> <folder with the se-*.png screenshots>
+    python3 tools/make_site.py <Logbook-app-store checkout> <folder with a screenshots run's PNGs>
+
+The best screens come from the run "iphone 17 pro" (branch screens-17-pro of the app repo), which
+have the frame's own shape; a "small phone" run (se-*.png) is laid out again to fit.
 
 Writes shots/*.webp (screens from a "small phone" screenshots run), icon.png, apple-touch-icon.png,
 favicon.png and map.js (Europe's outlines in the app's own data, Resources/world.txt, projected
@@ -68,7 +71,15 @@ def compose(src, bottom):
 
 os.makedirs(os.path.join(here, 'shots'), exist_ok=True)
 for name, (f, bottom) in SCREENS.items():
-    compose(os.path.join(shots, f + '.png'), bottom).save(os.path.join(here, 'shots', name + '.webp'), 'WEBP', quality=84, method=6)
+    src = os.path.join(shots, f + '.png')
+    if not os.path.exists(src):                   # an iPhone 17 Pro run: "01-overview.png", no "se-"
+        src = os.path.join(shots, f[3:] + '.png')
+    im = Image.open(src)
+    if im.height / im.width > 2:                  # already the frame's shape: in as it is
+        pic = im.convert('RGB').resize((828, round(828 * im.height / im.width)), Image.LANCZOS)
+    else:                                         # the iPhone SE: laid out again
+        pic = compose(src, bottom)
+    pic.save(os.path.join(here, 'shots', name + '.webp'), 'WEBP', quality=84, method=6)
 
 icon = Image.open(os.path.join(app, 'Logbook/Assets.xcassets/AppIcon.appiconset/icon-1024.png')).convert('RGB')
 icon.resize((256, 256), Image.LANCZOS).save(os.path.join(here, 'icon.png'))

@@ -85,9 +85,10 @@ section { position: relative; }
 .hero .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
 .hero .small { margin-top: 14px; font-size: 14px; }
 .fan { position: relative; height: 640px; perspective: 1400px; }
-.fan .tilt { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform var(--quick);
+.fan .tilt { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform;
   transform: rotateY(var(--ry, -8deg)) rotateX(var(--rx, 4deg)); }
-.fan .phone { position: absolute; width: 270px; top: 50%; left: 50%; filter: drop-shadow(0 30px 50px rgba(0,0,0,.7)); }
+.fan .phone { position: absolute; width: 270px; top: 50%; left: 50%; filter: drop-shadow(0 30px 50px rgba(0,0,0,.7)); will-change: transform; }
+.fan .tilt.settle { transition: transform var(--standard); }
 .fan .c { transform: translate(-50%, -50%) translateZ(60px); z-index: 3; }
 .fan .l { transform: translate(-112%, -44%) rotate(-7deg) translateZ(0); opacity: .9; }
 .fan .r { transform: translate(12%, -44%) rotate(7deg) translateZ(0); opacity: .9; }

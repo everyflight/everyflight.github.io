@@ -89,14 +89,24 @@
 
     var fan = $("#fan"), tilt = $("#fan .tilt");
     if (fan && window.matchMedia("(pointer: fine)").matches) {
-      document.querySelector(".hero").addEventListener("pointermove", function (e) {
-        var r = fan.getBoundingClientRect();
-        var x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-        tilt.style.setProperty("--ry", (x * 18 - 4).toFixed(2) + "deg");
-        tilt.style.setProperty("--rx", (-y * 12 + 2).toFixed(2) + "deg");
+      // The phones follow the pointer at once: one update per screen frame, no easing.
+      // Only letting go eases them back (Motion.standard).
+      var hero = document.querySelector(".hero"), px = 0, py = 0, queued = false;
+      hero.addEventListener("pointermove", function (e) {
+        px = e.clientX; py = e.clientY;
+        tilt.classList.remove("settle");
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(function () {
+          queued = false;
+          var r = fan.getBoundingClientRect();
+          var x = (px - r.left) / r.width - .5, y = (py - r.top) / r.height - .5;
+          tilt.style.transform = "rotateY(" + (x * 18 - 4).toFixed(2) + "deg) rotateX(" + (-y * 12 + 2).toFixed(2) + "deg)";
+        });
       });
-      document.querySelector(".hero").addEventListener("pointerleave", function () {
-        tilt.style.removeProperty("--ry"); tilt.style.removeProperty("--rx");
+      hero.addEventListener("pointerleave", function () {
+        tilt.classList.add("settle");
+        tilt.style.transform = "";
       });
     }
   }
