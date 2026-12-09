@@ -87,21 +87,28 @@ section { position: relative; }
 .fan { position: relative; height: 640px; perspective: 1400px; }
 .fan .tilt { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform;
   transform: rotateY(var(--ry, -8deg)) rotateX(var(--rx, 4deg)); }
-.fan .phone { position: absolute; width: 270px; top: 50%; left: 50%; filter: drop-shadow(0 30px 50px rgba(0,0,0,.7)); will-change: transform; }
+.fan .phone { --pw: 270px; position: absolute; width: var(--pw); top: 50%; left: 50%; filter: none; transform-style: preserve-3d; will-change: transform; }
+/* A little thickness: thin slices of the titanium body stacked behind the frame (site.js adds them). */
+.fan .slab { position: absolute; left: 1.9%; right: 1.9%; top: .85%; bottom: .85%; border-radius: 19.5% / 9.4%;
+  background: linear-gradient(90deg, #6a707a, #2a2d33 10%, #1d2025 50%, #2a2d33 90%, #6a707a);
+  transform: translateZ(calc(var(--i) * var(--pw) * -.0034)); }
+.fan .slab.back { box-shadow: 0 30px 50px rgba(0,0,0,.7); }
+.fan .phone .screen, .fan .phone .frame { transform: translateZ(.5px); }
 .fan .tilt.settle { transition: transform var(--standard); }
 .fan .c { transform: translate(-50%, -50%) translateZ(60px); z-index: 3; }
-.fan .l { transform: translate(-112%, -44%) rotate(-7deg) translateZ(0); opacity: .9; }
-.fan .r { transform: translate(12%, -44%) rotate(7deg) translateZ(0); opacity: .9; }
+.fan .l { transform: translate(-112%, -44%) rotate(-7deg) translateZ(0); }
+.fan .r { transform: translate(12%, -44%) rotate(7deg) translateZ(0); }
+.fan .l .screen, .fan .r .screen { filter: brightness(.9); }
 .fan .glow { position: absolute; left: 50%; top: 50%; width: 520px; height: 520px; transform: translate(-50%, -50%);
   background: radial-gradient(circle, color-mix(in srgb, var(--accent) 30%, transparent), transparent 65%); filter: blur(20px); transition: background var(--standard); }
 @media (max-width: 900px) {
   .hero .grid { grid-template-columns: 1fr; min-height: 0; }
   .fan { height: 500px; }
-  .fan .phone { width: 210px; }
+  .fan .phone { --pw: 210px; }
 }
 @media (max-width: 480px) {
   .fan { height: 420px; }
-  .fan .phone { width: 172px; }
+  .fan .phone { --pw: 172px; }
   .fan .l { transform: translate(-100%, -44%) rotate(-7deg); }
   .fan .r { transform: translate(0%, -44%) rotate(7deg); }
 }

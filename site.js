@@ -88,6 +88,15 @@
     setTimeout(fly, 2600);
 
     var fan = $("#fan"), tilt = $("#fan .tilt");
+    // A little thickness: twelve slices of the phone's body behind each frame.
+    document.querySelectorAll("#fan .phone").forEach(function (p) {
+      for (var i = 12; i >= 1; i--) {
+        var d = document.createElement("i");
+        d.className = "slab" + (i === 12 ? " back" : "");
+        d.style.setProperty("--i", i);
+        p.insertBefore(d, p.firstChild ? p.firstChild : null);
+      }
+    });
     if (fan && window.matchMedia("(pointer: fine)").matches) {
       // The phones follow the pointer at once: one update per screen frame, no easing.
       // Only letting go eases them back (Motion.standard).
