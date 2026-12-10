@@ -117,6 +117,22 @@
         tilt.classList.add("settle");
         tilt.style.transform = "";
       });
+    } else if (fan && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      // On a phone (no pointer): the phones turn as the page scrolls, no permission asked.
+      // At the top they keep their usual angle; scrolling down turns them, scrolling up turns them back.
+      var waiting = false;
+      var turn = function () {
+        waiting = false;
+        var r = fan.getBoundingClientRect(), vh = window.innerHeight;
+        if (r.bottom < 0 || r.top > vh) return;                 // off screen: nothing to draw
+        // 0 at the top of the page, 1 once the phones' foot reaches the top of the screen.
+        var u = Math.max(0, Math.min(1, window.scrollY / (r.bottom + window.scrollY)));
+        tilt.style.transform = "rotateY(" + (-8 + u * 24).toFixed(2) + "deg) rotateX(" + (4 - u * 12).toFixed(2) + "deg)";
+      };
+      var ask = function () { if (!waiting) { waiting = true; requestAnimationFrame(turn); } };
+      window.addEventListener("scroll", ask, { passive: true });
+      window.addEventListener("resize", ask);
+      ask();
     }
   }
 
