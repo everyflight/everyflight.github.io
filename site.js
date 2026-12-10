@@ -117,22 +117,26 @@
         tilt.classList.add("settle");
         tilt.style.transform = "";
       });
-    } else if (fan && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      // On a phone (no pointer): the phones turn as the page scrolls, no permission asked.
-      // They turn while they cross the screen; scrolling up turns them back.
-      var waiting = false;
-      var turn = function () {
-        waiting = false;
+    } else if (fan && !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+               !(window.CSS && CSS.supports("animation-timeline: view()") && window.matchMedia("(pointer: coarse)").matches)) {
+      // A phone whose browser can't tie the turn to the scroll (site.css does it where it can):
+      // the script turns them, easing a little towards where the scroll says, so a flick stays smooth.
+      var goal = 0, now = -1, running = false;
+      var aim = function () {
         var r = fan.getBoundingClientRect(), vh = window.innerHeight;
-        if (r.bottom < 0 || r.top > vh) return;                 // off screen: nothing to draw
         // 0 while the phones' middle is at the foot of the screen, 1 once it reaches the top.
-        var u = Math.max(0, Math.min(1, (vh - (r.top + r.height / 2)) / vh));
-        tilt.style.transform = "rotateY(" + (-16 + u * 36).toFixed(2) + "deg) rotateX(" + (6 - u * 14).toFixed(2) + "deg)";
+        goal = Math.max(0, Math.min(1, (vh - (r.top + r.height / 2)) / vh));
+        if (!running) { running = true; requestAnimationFrame(step); }
       };
-      var ask = function () { if (!waiting) { waiting = true; requestAnimationFrame(turn); } };
-      window.addEventListener("scroll", ask, { passive: true });
-      window.addEventListener("resize", ask);
-      ask();
+      var step = function () {
+        now = now < 0 ? goal : now + (goal - now) * .25;
+        if (Math.abs(goal - now) < .001) now = goal;
+        tilt.style.transform = "rotateY(" + (-16 + now * 36).toFixed(2) + "deg) rotateX(" + (6 - now * 14).toFixed(2) + "deg)";
+        if (now !== goal) requestAnimationFrame(step); else running = false;
+      };
+      window.addEventListener("scroll", aim, { passive: true });
+      window.addEventListener("resize", aim);
+      aim();
     }
   }
 
